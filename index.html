@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>강민수 — 웹 명함</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-pattern" aria-hidden="true"></div>
+    <main class="card-wrap">
+      <article class="card">
+        <header class="card__header">
+          <div class="card__avatar" aria-hidden="true">
+            <svg class="penguin" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="60" cy="78" rx="48" ry="52" fill="#1e293b" />
+              <ellipse cx="60" cy="82" rx="32" ry="38" fill="#f1f5f9" />
+              <ellipse cx="60" cy="28" rx="38" ry="36" fill="#1e293b" />
+              <circle cx="44" cy="24" r="8" fill="#fff" />
+              <circle cx="76" cy="24" r="8" fill="#fff" />
+              <circle cx="46" cy="24" r="4" fill="#0f172a" />
+              <circle cx="74" cy="24" r="4" fill="#0f172a" />
+              <circle cx="47" cy="22" r="1.5" fill="#fff" />
+              <circle cx="75" cy="22" r="1.5" fill="#fff" />
+              <path d="M52 38 L60 48 L68 38 Z" fill="#f97316" />
+              <ellipse cx="42" cy="118" rx="14" ry="8" fill="#f97316" />
+              <ellipse cx="78" cy="118" rx="14" ry="8" fill="#f97316" />
+              <path d="M18 68 Q8 78 14 92" stroke="#1e293b" stroke-width="10" stroke-linecap="round" fill="none" />
+              <path d="M102 68 Q112 78 106 92" stroke="#1e293b" stroke-width="10" stroke-linecap="round" fill="none" />
+            </svg>
+          </div>
+          <div class="card__titles">
+            <p class="card__label">Developer</p>
+            <h1 class="card__name">강민수</h1>
+            <p class="card__role">코리아엑스퍼트 개발자</p>
+          </div>
+        </header>
+        <p class="card__tagline">
+          AI 바이브코딩을 통해 서비스 개발을 준비중입니다.
+        </p>
+        <ul class="card__contacts" role="list">
+          <li class="contact-row">
+            <a class="contact" href="mailto:mskang@keico.kr">
+              <span class="contact__icon" aria-hidden="true">✉</span>
+              <span class="contact__text">mskang@keico.kr</span>
+            </a>
+            <button type="button" class="copy-btn" data-copy="mskang@keico.kr" aria-label="이메일 주소 복사">
+              복사
+            </button>
+          </li>
+          <li class="contact-row">
+            <a class="contact" href="tel:01046447221">
+              <span class="contact__icon" aria-hidden="true">☎</span>
+              <span class="contact__text">010-4644-7221</span>
+            </a>
+            <button type="button" class="copy-btn" data-copy="010-4644-7221" aria-label="전화번호 복사">
+              복사
+            </button>
+          </li>
+        </ul>
+        <p class="card__hint" id="toast" role="status" aria-live="polite"></p>
+      </article>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,254 @@
+:root {
+  --bg: #0f1419;
+  --bg-elevated: #1a222d;
+  --text: #e8eef4;
+  --muted: #8b9aab;
+  --accent: #3d9ee5;
+  --accent-soft: rgba(61, 158, 229, 0.15);
+  --border: rgba(255, 255, 255, 0.08);
+  --radius: 20px;
+  --font: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.bg-pattern {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(61, 158, 229, 0.25), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(61, 158, 229, 0.08), transparent),
+    var(--bg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+}
+
+.card {
+  background: linear-gradient(145deg, var(--bg-elevated) 0%, #141c26 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.25rem 2rem 1.75rem;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: card-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes card-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.card__avatar {
+  flex-shrink: 0;
+  width: 96px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, rgba(61, 158, 229, 0.2), rgba(61, 158, 229, 0.05));
+  border: 1px solid rgba(61, 158, 229, 0.25);
+  border-radius: 22px;
+}
+
+.penguin {
+  width: 76px;
+  height: auto;
+  display: block;
+  animation: penguin-bob 3s ease-in-out infinite;
+}
+
+@keyframes penguin-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.card__titles {
+  min-width: 0;
+}
+
+.card__label {
+  margin: 0 0 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.card__name {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.card__role {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.card__tagline {
+  margin: 1.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #c5d0dc;
+}
+
+.card__contacts {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.contact-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.contact {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(61, 158, 229, 0.2);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.contact:hover {
+  background: rgba(61, 158, 229, 0.22);
+  border-color: rgba(61, 158, 229, 0.35);
+}
+
+.contact:active {
+  transform: scale(0.98);
+}
+
+.copy-btn {
+  flex-shrink: 0;
+  align-self: center;
+  padding: 0.45rem 0.65rem;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid rgba(61, 158, 229, 0.35);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.copy-btn:hover {
+  background: var(--accent-soft);
+  border-color: rgba(61, 158, 229, 0.5);
+}
+
+.copy-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.contact__icon {
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+.contact__text {
+  word-break: break-all;
+}
+
+.card__hint {
+  min-height: 1.25rem;
+  margin: 1rem 0 0;
+  font-size: 0.8rem;
+  color: var(--accent);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.card__hint.is-visible {
+  opacity: 1;
+}
+
+@media (max-width: 380px) {
+  .card__header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .card__titles {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .penguin {
+    animation: none;
+  }
+}
